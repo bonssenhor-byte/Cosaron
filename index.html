@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Carolina ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+
+    perspective: 1000px;
+}
+
+/* contenedor que gira */
+#wrapper {
+    width: 400px;
+    height: 400px;
+    position: relative;
+    transform-style: preserve-3d;
+
+    animation: rotate3D 16s ease-in-out infinite;
+}
+
+/* corazón */
+#heart {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+/* palabras */
+.love_word {
+    position: absolute;
+    color: #ff6fa5;
+    font-size: 14px;
+    white-space: nowrap;
+
+    text-shadow: 
+        0 0 5px #fff,
+        0 0 15px #ff69b4,
+        0 0 30px #ff1493;
+}
+
+/* 💖 TEXTO CENTRO (NO gira) */
+#centerText {
+    position: fixed; /* 🔥 clave: no rota */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    font-size: 34px;
+    font-weight: 600;
+    color: white;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 10px #ff69b4,
+        0 0 25px #ff1493,
+        0 0 40px #ff69b4;
+}
+
+/* sombra debajo */
+#shadow {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 40px;
+
+    background: radial-gradient(circle, rgba(255,105,180,0.4), transparent 70%);
+    filter: blur(20px);
+}
+
+/* 🔥 giro PRO (no plano) */
+@keyframes rotate3D {
+    0%   { transform: rotateY(0deg) rotateX(10deg); }
+    50%  { transform: rotateY(-180deg) rotateX(-10deg); }
+    100% { transform: rotateY(-360deg) rotateX(10deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="wrapper">
+    <div id="heart"></div>
+    <div id="shadow"></div>
+</div>
+
+<div id="centerText">
+</div>
+
+<script>
+const container = document.getElementById("heart");
+
+function heart(t) {
+    let x = 16 * Math.pow(Math.sin(t), 3);
+    let y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+    return {x, y};
+}
+
+let words = [];
+let total = 160;
+
+for (let i = 0; i < total; i++) {
+    let span = document.createElement("span");
+    span.className = "love_word";
+    span.innerText = "I love you";
+
+    container.appendChild(span);
+
+    words.push({
+        el: span,
+        t: (i / total) * Math.PI * 2,
+        speed: 0.008 + Math.random() * 0.01,
+        z: (Math.random() - 0.5) * 80 // profundidad
+    });
+}
+
+function animate() {
+    words.forEach(w => {
+        w.t += w.speed;
+
+        let pos = heart(w.t);
+
+        let x = pos.x * 10;
+        let y = pos.y * 10;
+
+        w.el.style.transform = `
+            translate3d(${x + 200}px, ${y + 200}px, ${w.z}px)
+        `;
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
